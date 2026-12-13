@@ -61,7 +61,7 @@ func (c Constant) CompareTo(other Constant) (int, error) {
 
 func (c Constant) String() string {
 	if c.kind == record.Varchar {
-		return c.sval
+		return "'" + strings.ReplaceAll(c.sval, "'", "''") + "'"
 	}
 	return strconv.FormatInt(int64(c.ival), 10)
 }
