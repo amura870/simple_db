@@ -3,9 +3,9 @@ package query
 import "example.com/simpledb/internal/record"
 
 // 第10章のPlanに必要となるメソッドだけを先に定義する。
-// DistinctValuesは1以上を返すものとする。
+// EstimatedDistinctCountは1以上を返すものとする。
 type DistinctEstimator interface {
-	DistinctValues(field string) int
+	EstimatedDistinctCount(field string) int
 }
 
 // JavaのInteger.MAX_VALUEに対応する、見積もり用の上限。
@@ -37,13 +37,13 @@ func (t Term) AppliesTo(schema *record.Schema) bool {
 
 func (t Term) ReductionFactor(p DistinctEstimator) int {
 	if t.lhs.isField && t.rhs.isField {
-		return max(p.DistinctValues(t.lhs.field), p.DistinctValues(t.rhs.field))
+		return max(p.EstimatedDistinctCount(t.lhs.field), p.EstimatedDistinctCount(t.rhs.field))
 	}
 	if t.lhs.isField {
-		return p.DistinctValues(t.lhs.field)
+		return p.EstimatedDistinctCount(t.lhs.field)
 	}
 	if t.rhs.isField {
-		return p.DistinctValues(t.rhs.field)
+		return p.EstimatedDistinctCount(t.rhs.field)
 	}
 	if t.lhs.value.Equals(t.rhs.value) {
 		return 1

@@ -37,7 +37,7 @@ func (s *Schema) add(f Field) error {
 	}
 	for _, existing := range s.fields {
 		if existing.Name == f.Name {
-			return fmt.Errorf("duplicate filed: %s", f.Name)
+			return fmt.Errorf("duplicate field: %s", f.Name)
 		}
 	}
 	s.fields = append(s.fields, f)

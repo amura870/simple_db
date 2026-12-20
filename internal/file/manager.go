@@ -2,6 +2,7 @@
 package file
 
 import (
+	"errors"
 	"io"
 	"os"
 	"path/filepath"
@@ -132,4 +133,16 @@ func (fm *FileMgr) getFile(filename string) *os.File {
 
 func (fm *FileMgr) BlockSize() int {
 	return fm.blockSize
+}
+
+// Close releases the files after all transactions have finished.
+func (fm *FileMgr) Close() error {
+	fm.mu.Lock()
+	defer fm.mu.Unlock()
+	var err error
+	for name, f := range fm.openFiles {
+		err = errors.Join(err, f.Close())
+		delete(fm.openFiles, name)
+	}
+	return err
 }

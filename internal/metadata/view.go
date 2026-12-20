@@ -1,6 +1,7 @@
 package metadata
 
 import (
+	"errors"
 	"fmt"
 
 	"example.com/simpledb/internal/record"
@@ -8,6 +9,8 @@ import (
 )
 
 const MaxViewDef = 100
+
+var ErrViewNotFound = errors.New("view not found")
 
 type ViewMgr struct{ layout *record.Layout }
 
@@ -53,7 +56,7 @@ func (m *ViewMgr) GetViewDef(name string, t *tx.Transaction) (string, error) {
 				return err
 			}
 			if !ok {
-				return fmt.Errorf("view not found: %s", name)
+				return fmt.Errorf("%w: %s", ErrViewNotFound, name)
 			}
 			n, err := s.GetString("viewname")
 			if err != nil {

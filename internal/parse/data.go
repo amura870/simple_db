@@ -7,6 +7,7 @@ import (
 	"example.com/simpledb/internal/record"
 )
 
+// Select文の解析結果
 type QueryData struct {
 	fields, tables []string
 	pred           *query.Predicate
